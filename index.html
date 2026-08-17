@@ -49,11 +49,6 @@
         .glow-effect {
             box-shadow: 0 0 35px -5px rgba(132, 204, 22, 0.25);
         }
-        .glass-card {
-            background: rgba(15, 23, 42, 0.85);
-            backdrop-filter: blur(16px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-        }
         .custom-scrollbar::-webkit-scrollbar {
             width: 6px;
         }
@@ -195,13 +190,13 @@
                     <div class="flex flex-col md:flex-row md:items-center justify-between border-b border-slate-800 pb-6 mb-8 gap-4">
                         <div>
                             <span class="bg-lime-400/10 text-lime-400 border border-lime-500/30 text-xs px-3 py-1 rounded-full font-bold uppercase tracking-wider">
-                                Formulario de Inscripción Directa
+                                Formulario Oficial de Inscripción
                             </span>
                             <h2 class="text-2xl sm:text-3xl font-extrabold text-white font-display mt-2">
-                                Completa tus Datos para Inscribirte
+                                Registro de Inscripción
                             </h2>
                             <p class="text-slate-400 text-xs sm:text-sm mt-1">
-                                Al presionar enviar, tus datos se estructurarán automáticamente y se abrirá WhatsApp para formalizar la reserva de vacante con tu Asesor Académico <strong class="text-slate-200">Jorge De Angeli</strong>.
+                                Completa tus datos para formalizar tu inscripción. Al enviar, la solicitud estructurada se abrirá automáticamente en WhatsApp para conectar con tu Asesor Académico <strong class="text-slate-200">Jorge De Angeli</strong>.
                             </p>
                         </div>
                         <div class="flex-shrink-0 bg-slate-950 p-4 rounded-2xl border border-slate-800 text-right hidden sm:block">
@@ -219,7 +214,7 @@
                                     Nombre y Apellido <span class="text-lime-400">*</span>
                                 </label>
                                 <div class="relative">
-                                    <input type="text" id="fullName" required placeholder="Ej: Juan Pérez" 
+                                    <input type="text" id="fullName" required placeholder="Ej: María González" 
                                            class="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-lime-400 focus:ring-1 focus:ring-lime-400 transition placeholder-slate-600">
                                     <i data-lucide="user" class="w-4 h-4 absolute right-3.5 top-3.5 text-slate-500"></i>
                                 </div>
@@ -228,7 +223,7 @@
                             <!-- Nro de Documento -->
                             <div>
                                 <label for="docNumber" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">
-                                    Nro. de Documento (DNI / Pasaporte) <span class="text-lime-400">*</span>
+                                    Nro. de Documento <span class="text-lime-400">*</span>
                                 </label>
                                 <div class="relative">
                                     <input type="text" id="docNumber" required placeholder="Ej: 35123456" 
@@ -240,7 +235,7 @@
                             <!-- Teléfono -->
                             <div>
                                 <label for="phone" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">
-                                    Teléfono / WhatsApp <span class="text-lime-400">*</span>
+                                    Teléfono <span class="text-lime-400">*</span>
                                 </label>
                                 <div class="relative">
                                     <input type="tel" id="phone" required placeholder="Ej: +54 9 351 123 4567" 
@@ -264,30 +259,34 @@
 
                         <!-- Opción de Pago Elegida -->
                         <div class="pt-2">
-                            <label for="paymentOption" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">
-                                Opción de Pago Elegida <span class="text-lime-400">*</span>
-                            </label>
+                            <div class="flex justify-between items-center mb-2">
+                                <label for="paymentOption" class="block text-xs font-bold uppercase tracking-wider text-slate-300">
+                                    Opción de Pago Elegida <span class="text-lime-400">*</span>
+                                </label>
+                                <span class="text-[11px] text-slate-400 italic">(Valores a consumidor final)</span>
+                            </div>
                             <select id="paymentOption" onchange="updatePaymentSummary()" required 
                                     class="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-3.5 text-xs sm:text-sm text-slate-100 focus:outline-none focus:border-lime-400 focus:ring-1 focus:ring-lime-400 transition cursor-pointer">
-                                <option value="1) Pago único por transferencia de $ 636.752.- (Incluye BECA 30%OFF + matrícula de inscripción 100% bonificada).">
-                                    1) Pago único por transferencia de $ 636.752.- (Incluye BECA 30%OFF + matrícula 100% bonificada)
+                                <option value="1) Pago único por transferencia de $ 607.543.- (Incluye BECA 30%OFF + matrícula de inscripción 100% bonificada).">
+                                    1) Pago único por transferencia de $ 607.543.- (Incluye BECA 30%OFF + matrícula de inscripción 100% bonificada)
                                 </option>
-                                <option value="2) 3 cuotas fijas de $ 239.504.-">
-                                    2) 3 cuotas fijas de $ 239.504.-
+                                <option value="2) 3 cuotas fijas de $ 251.315.-">
+                                    2) 3 cuotas fijas de $ 251.315.-
                                 </option>
-                                <option value="3) 6 cuotas fijas de $ 131.341.-">
-                                    3) 6 cuotas fijas de $ 131.341.-
+                                <option value="3) 6 cuotas fijas de $ 137.703.-">
+                                    3) 6 cuotas fijas de $ 137.703.-
                                 </option>
-                                <option value="4) 12 cuotas fijas de $ 78.708.- con tarjeta de crédito.">
-                                    4) 12 cuotas fijas de $ 78.708.- con tarjeta de crédito
+                                <option value="4) 12 cuotas fijas de $ 82.520.- con tarjeta de crédito.">
+                                    4) 12 cuotas fijas de $ 82.520.- con tarjeta de crédito
                                 </option>
                             </select>
                             
                             <!-- Consult for other credit cards link -->
-                            <div class="flex justify-end mt-2">
+                            <div class="flex justify-between items-center mt-2.5 text-xs">
+                                <span class="text-[11px] text-slate-400">Si requerís Factura A, se debe agregar el 21% de IVA.</span>
                                 <a href="https://wa.me/5493516573170?text=Hola%20Jorge,%20quisiera%20consultar%20por%20otras%20opciones%20de%20pago%20con%20tarjeta%20de%20crédito." 
                                    target="_blank" 
-                                   class="inline-flex items-center text-xs text-lime-400 hover:text-lime-300 font-semibold underline underline-offset-4">
+                                   class="inline-flex items-center text-lime-400 hover:text-lime-300 font-semibold underline underline-offset-4 ml-auto">
                                     <i data-lucide="help-circle" class="w-3.5 h-3.5 mr-1"></i>
                                     ¿Consultar por otras opciones de pago con tarjeta de crédito?
                                 </a>
@@ -300,9 +299,9 @@
                                 <i data-lucide="shield-check" class="w-5 h-5"></i>
                             </div>
                             <div class="text-xs">
-                                <span class="font-bold text-white block">Resumen del Plan Seleccionado:</span>
+                                <span class="font-bold text-white block">Detalle del Plan Seleccionado:</span>
                                 <span id="paymentSummaryText" class="text-slate-300 font-medium">
-                                    Pago único promocional con 30% OFF aplicado por transferencia bancaria. Matrícula 100% bonificada.
+                                    Pago único por transferencia de $ 607.543.- (Incluye BECA 30%OFF + matrícula de inscripción 100% bonificada).
                                 </span>
                             </div>
                         </div>
@@ -310,16 +309,16 @@
                         <!-- Factura Section -->
                         <div class="pt-2 border-t border-slate-800">
                             <label class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-3">
-                                Tipo de Facturación Requerida <span class="text-lime-400">*</span>
+                                Factura Requerida <span class="text-lime-400">*</span>
                             </label>
                             
                             <div class="grid grid-cols-3 gap-3">
                                 <label class="flex items-center justify-center p-3 rounded-xl bg-slate-950 border border-slate-800 hover:border-lime-400 cursor-pointer transition">
-                                    <input type="radio" name="facturaType" value="Factura B (Consumidor Final)" checked onchange="toggleFacturaDetail()" class="accent-lime-400 mr-2">
+                                    <input type="radio" name="facturaType" value="Factura B" checked onchange="toggleFacturaDetail()" class="accent-lime-400 mr-2">
                                     <span class="text-xs sm:text-sm font-semibold text-white">Factura B</span>
                                 </label>
                                 <label class="flex items-center justify-center p-3 rounded-xl bg-slate-950 border border-slate-800 hover:border-lime-400 cursor-pointer transition">
-                                    <input type="radio" name="facturaType" value="Factura A (Inscripto / Empresa)" onchange="toggleFacturaDetail()" class="accent-lime-400 mr-2">
+                                    <input type="radio" name="facturaType" value="Factura A" onchange="toggleFacturaDetail()" class="accent-lime-400 mr-2">
                                     <span class="text-xs sm:text-sm font-semibold text-white">Factura A</span>
                                 </label>
                                 <label class="flex items-center justify-center p-3 rounded-xl bg-slate-950 border border-slate-800 hover:border-lime-400 cursor-pointer transition">
@@ -333,9 +332,9 @@
                                 <div class="flex items-start space-x-2">
                                     <i data-lucide="alert-triangle" class="w-5 h-5 text-amber-400 flex-shrink-0 mt-0.5"></i>
                                     <div>
-                                        <p class="font-bold text-amber-300">Nota para Solicitantes de Factura Tipo "A":</p>
+                                        <p class="font-bold text-amber-300">Nota para Factura Tipo "A":</p>
                                         <p class="mt-1 text-slate-300">
-                                            Si tu elección es Factura Tipo "A", adjunta al mensaje de WhatsApp la información impositiva pertinente (Constancia de CUIT) para la emisión de la factura correspondiente.
+                                            Si tu elección es Factura Tipo "A", adjunta al mensaje la información impositiva pertinente (Constancia de CUIT/Razón Social) para la emisión de la factura correspondiente (+ 21% IVA).
                                         </p>
                                     </div>
                                 </div>
@@ -353,10 +352,10 @@
                             </div>
                         </div>
 
-                        <!-- Notice preview message -->
+                        <!-- Message Preview -->
                         <div class="bg-slate-950 p-4 rounded-2xl border border-slate-800 text-xs text-slate-400">
-                            <span class="font-bold text-lime-400 block mb-1">Mensaje oficial a enviar por WhatsApp:</span>
-                            <blockquote id="messagePreview" class="italic text-slate-300 border-l-2 border-lime-400 pl-3 py-1 bg-slate-900/50 rounded-r-lg">
+                            <span class="font-bold text-lime-400 block mb-1">Vista previa del mensaje a enviar por WhatsApp:</span>
+                            <blockquote id="messagePreview" class="italic text-slate-300 border-l-2 border-lime-400 pl-3 py-1 bg-slate-900/50 rounded-r-lg whitespace-pre-wrap">
                                 "Quiero inscribirme en la Diplomatura Universitaria en Liderazgo y Gestión de Equipos - Edición cLGE2603ON - que inicia el 24 de setiembre de 2026 y se cursa los jueves de 19:30 a 21:30 hs. (ARG)..."
                             </blockquote>
                         </div>
@@ -377,7 +376,7 @@
                         </div>
 
                         <p class="text-[11px] text-center text-slate-400">
-                            Atención personalizada directa por <strong>Jorge De Angeli</strong> (Asesor Académico Mundos E / UNC).
+                            Atención personalizada directa vinculada a WhatsApp por <strong>Jorge De Angeli</strong>.
                         </p>
                     </form>
 
@@ -392,9 +391,9 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center max-w-3xl mx-auto mb-12">
                 <span class="text-xs font-bold text-lime-400 uppercase tracking-widest">Inversión y Financiación</span>
-                <h2 class="text-3xl font-extrabold text-white font-display mt-1">Planes de Pago Disponibles</h2>
+                <h2 class="text-3xl font-extrabold text-white font-display mt-1">Opciones de Pago</h2>
                 <p class="text-slate-400 text-sm mt-2">
-                    Selecciona la modalidad que mejor se adapte a tus necesidades. Incluye beca promocional por inscripción anticipada.
+                    Valores expresados a consumidor final. Si requerís Factura A, se debe agregar el 21% de IVA.
                 </p>
             </div>
 
@@ -403,20 +402,20 @@
                 <!-- Option 1 -->
                 <div class="bg-slate-950 border-2 border-lime-500/50 p-6 rounded-3xl relative flex flex-col justify-between shadow-lg hover:border-lime-400 transition">
                     <span class="absolute -top-3 right-4 bg-lime-400 text-slate-950 font-extrabold text-[10px] px-3 py-1 rounded-full uppercase">
-                        MEJOR OPCIÓN - 30% OFF
+                        30% OFF + MATRÍCULA 100%
                     </span>
                     <div>
                         <div class="text-xs font-bold text-lime-400 uppercase tracking-wider">Opción 1</div>
                         <h3 class="text-xl font-extrabold text-white mt-1">Pago Único</h3>
-                        <p class="text-3xl font-black text-lime-400 my-4">$ 636.752.-</p>
+                        <p class="text-3xl font-black text-lime-400 my-4">$ 607.543.-</p>
                         <ul class="text-xs text-slate-300 space-y-2 mb-6">
                             <li class="flex items-center"><i data-lucide="check" class="w-4 h-4 text-lime-400 mr-2"></i> Transferencia bancaria</li>
                             <li class="flex items-center"><i data-lucide="check" class="w-4 h-4 text-lime-400 mr-2"></i> Incluye BECA 30% OFF</li>
-                            <li class="flex items-center"><i data-lucide="check" class="w-4 h-4 text-lime-400 mr-2"></i> Matrícula 100% bonificada</li>
+                            <li class="flex items-center"><i data-lucide="check" class="w-4 h-4 text-lime-400 mr-2"></i> Matrícula de inscripción 100% bonificada</li>
                         </ul>
                     </div>
                     <button onclick="selectOptionInForm(1)" class="w-full py-2.5 bg-lime-400 text-slate-950 font-extrabold text-xs rounded-xl hover:bg-lime-300 transition">
-                        Elegir Esta Opción
+                        Seleccionar Opción 1
                     </button>
                 </div>
 
@@ -425,15 +424,15 @@
                     <div>
                         <div class="text-xs font-bold text-indigo-400 uppercase tracking-wider">Opción 2</div>
                         <h3 class="text-xl font-extrabold text-white mt-1">3 Cuotas Fijas</h3>
-                        <p class="text-3xl font-black text-white my-4">$ 239.504<span class="text-xs font-normal text-slate-400">/mes</span></p>
+                        <p class="text-3xl font-black text-white my-4">$ 251.315<span class="text-xs font-normal text-slate-400">/mes</span></p>
                         <ul class="text-xs text-slate-300 space-y-2 mb-6">
-                            <li class="flex items-center"><i data-lucide="check" class="w-4 h-4 text-indigo-400 mr-2"></i> 3 pagos mensuales fijos</li>
-                            <li class="flex items-center"><i data-lucide="check" class="w-4 h-4 text-indigo-400 mr-2"></i> Cuotas fijas sin sorpresas</li>
-                            <li class="flex items-center"><i data-lucide="check" class="w-4 h-4 text-indigo-400 mr-2"></i> Inscripción inmediata</li>
+                            <li class="flex items-center"><i data-lucide="check" class="w-4 h-4 text-indigo-400 mr-2"></i> 3 cuotas fijas mensuales</li>
+                            <li class="flex items-center"><i data-lucide="check" class="w-4 h-4 text-indigo-400 mr-2"></i> Cuotas estables sin sorpresas</li>
+                            <li class="flex items-center"><i data-lucide="check" class="w-4 h-4 text-indigo-400 mr-2"></i> Inscripción directa</li>
                         </ul>
                     </div>
                     <button onclick="selectOptionInForm(2)" class="w-full py-2.5 bg-slate-800 text-white font-bold text-xs rounded-xl hover:bg-slate-700 transition">
-                        Elegir Esta Opción
+                        Seleccionar Opción 2
                     </button>
                 </div>
 
@@ -442,15 +441,15 @@
                     <div>
                         <div class="text-xs font-bold text-purple-400 uppercase tracking-wider">Opción 3</div>
                         <h3 class="text-xl font-extrabold text-white mt-1">6 Cuotas Fijas</h3>
-                        <p class="text-3xl font-black text-white my-4">$ 131.341<span class="text-xs font-normal text-slate-400">/mes</span></p>
+                        <p class="text-3xl font-black text-white my-4">$ 137.703<span class="text-xs font-normal text-slate-400">/mes</span></p>
                         <ul class="text-xs text-slate-300 space-y-2 mb-6">
-                            <li class="flex items-center"><i data-lucide="check" class="w-4 h-4 text-purple-400 mr-2"></i> 6 pagos mensuales fijos</li>
-                            <li class="flex items-center"><i data-lucide="check" class="w-4 h-4 text-purple-400 mr-2"></i> Facilidad de financiamiento</li>
-                            <li class="flex items-center"><i data-lucide="check" class="w-4 h-4 text-purple-400 mr-2"></i> Incluye cursado completo</li>
+                            <li class="flex items-center"><i data-lucide="check" class="w-4 h-4 text-purple-400 mr-2"></i> 6 cuotas fijas mensuales</li>
+                            <li class="flex items-center"><i data-lucide="check" class="w-4 h-4 text-purple-400 mr-2"></i> Financiación semestral</li>
+                            <li class="flex items-center"><i data-lucide="check" class="w-4 h-4 text-purple-400 mr-2"></i> Cursado completo incluido</li>
                         </ul>
                     </div>
                     <button onclick="selectOptionInForm(3)" class="w-full py-2.5 bg-slate-800 text-white font-bold text-xs rounded-xl hover:bg-slate-700 transition">
-                        Elegir Esta Opción
+                        Seleccionar Opción 3
                     </button>
                 </div>
 
@@ -459,15 +458,15 @@
                     <div>
                         <div class="text-xs font-bold text-sky-400 uppercase tracking-wider">Opción 4</div>
                         <h3 class="text-xl font-extrabold text-white mt-1">12 Cuotas Tarjeta</h3>
-                        <p class="text-3xl font-black text-white my-4">$ 78.708<span class="text-xs font-normal text-slate-400">/mes</span></p>
+                        <p class="text-3xl font-black text-white my-4">$ 82.520<span class="text-xs font-normal text-slate-400">/mes</span></p>
                         <ul class="text-xs text-slate-300 space-y-2 mb-6">
-                            <li class="flex items-center"><i data-lucide="check" class="w-4 h-4 text-sky-400 mr-2"></i> 12 cuotas con tarjeta de crédito</li>
-                            <li class="flex items-center"><i data-lucide="check" class="w-4 h-4 text-sky-400 mr-2"></i> Mínimo impacto mensual</li>
-                            <li class="flex items-center"><i data-lucide="check" class="w-4 h-4 text-sky-400 mr-2"></i> Procesamiento rápido</li>
+                            <li class="flex items-center"><i data-lucide="check" class="w-4 h-4 text-sky-400 mr-2"></i> 12 cuotas fijas con tarjeta</li>
+                            <li class="flex items-center"><i data-lucide="check" class="w-4 h-4 text-sky-400 mr-2"></i> Máxima flexibilidad</li>
+                            <li class="flex items-center"><i data-lucide="check" class="w-4 h-4 text-sky-400 mr-2"></i> Pago rápido y seguro</li>
                         </ul>
                     </div>
                     <button onclick="selectOptionInForm(4)" class="w-full py-2.5 bg-slate-800 text-white font-bold text-xs rounded-xl hover:bg-slate-700 transition">
-                        Elegir Esta Opción
+                        Seleccionar Opción 4
                     </button>
                 </div>
 
@@ -480,14 +479,15 @@
                         <i data-lucide="credit-card" class="w-6 h-6"></i>
                     </div>
                     <div>
-                        <h4 class="font-bold text-white text-sm">¿Necesitas conocer otras opciones de pago con tarjeta de crédito?</h4>
-                        <p class="text-xs text-slate-300">Consulta con Jorge De Angeli por promociones bancarias específicas y planes especiales.</p>
+                        <h4 class="font-bold text-white text-sm">¿Consultas por otras opciones de pago con tarjeta de crédito?</h4>
+                        <p class="text-xs text-slate-300">Consulta directamente con Jorge De Angeli por opciones bancarias o tarjetas específicas.</p>
                     </div>
                 </div>
                 <a href="https://wa.me/5493516573170?text=Hola%20Jorge,%20quisiera%20consultar%20por%20otras%20opciones%20de%20pago%20con%20tarjeta%20de%20crédito%20para%20la%20Diplomatura%20en%20Liderazgo." 
                    target="_blank"
-                   class="px-5 py-3 bg-lime-400 hover:bg-lime-300 text-slate-950 font-extrabold text-xs rounded-xl transition whitespace-nowrap shadow-md">
-                    Consultar Otras Opciones de Tarjeta
+                   class="px-5 py-3 bg-lime-400 hover:bg-lime-300 text-slate-950 font-extrabold text-xs rounded-xl transition whitespace-nowrap shadow-md flex items-center gap-2">
+                    <i data-lucide="message-circle" class="w-4 h-4"></i>
+                    <span>Consultar por WhatsApp</span>
                 </a>
             </div>
 
@@ -926,7 +926,7 @@
             updatePaymentSummary();
             updateMessagePreview();
 
-            // Add live update on input change
+            // Add live updates on input changes
             const formInputs = ['fullName', 'docNumber', 'phone', 'email', 'cuitNumber', 'razonSocial'];
             formInputs.forEach(id => {
                 const el = document.getElementById(id);
@@ -967,13 +967,13 @@
             const val = select.value;
 
             if (val.includes('Pago único')) {
-                summaryText.innerText = "Pago único por transferencia con 30% OFF aplicado ($ 636.752.-). Incluye matrícula de inscripción 100% bonificada.";
+                summaryText.innerText = "Pago único por transferencia de $ 607.543.- (Incluye BECA 30%OFF + matrícula de inscripción 100% bonificada).";
             } else if (val.includes('3 cuotas')) {
-                summaryText.innerText = "Plan de 3 cuotas fijas mensuales de $ 239.504.- por transferencia o medio habilitado.";
+                summaryText.innerText = "Plan de 3 cuotas fijas mensuales de $ 251.315.- por transferencia o medio habilitado.";
             } else if (val.includes('6 cuotas')) {
-                summaryText.innerText = "Plan de 6 cuotas fijas mensuales de $ 131.341.- para financiar en 6 meses.";
+                summaryText.innerText = "Plan de 6 cuotas fijas mensuales de $ 137.703.- para financiar en 6 meses.";
             } else if (val.includes('12 cuotas')) {
-                summaryText.innerText = "Plan de 12 cuotas fijas de $ 78.708.- abonando con tarjeta de crédito.";
+                summaryText.innerText = "Plan de 12 cuotas fijas de $ 82.520.- abonando con tarjeta de crédito.";
             }
 
             updateMessagePreview();
@@ -997,7 +997,7 @@
             const paymentOption = document.getElementById('paymentOption').value;
             
             const facturaRadio = document.querySelector('input[name="facturaType"]:checked');
-            const facturaType = facturaRadio ? facturaRadio.value : 'Factura B (Consumidor Final)';
+            const facturaType = facturaRadio ? facturaRadio.value : 'Factura B';
 
             const cuit = document.getElementById('cuitNumber').value.trim();
             const razonSocial = document.getElementById('razonSocial').value.trim();
@@ -1014,12 +1014,12 @@
             message += `💳 *OPCIÓN DE PAGO ELEGIDA:*\n`;
             message += `${paymentOption}\n\n`;
 
-            message += `📄 *TIPO DE FACTURA:* ${facturaType}\n`;
+            message += `📄 *FACTURA:* ${facturaType}\n`;
 
             if (facturaType.includes('Factura A')) {
                 if (cuit) message += `• *CUIT:* ${cuit}\n`;
                 if (razonSocial) message += `• *Razón Social:* ${razonSocial}\n`;
-                message += `ℹ️ *(Adjunto constancia de CUIT/impositiva a este mensaje)*\n`;
+                message += `ℹ️ *(Adjunto constancia de CUIT/información impositiva pertinente para la emisión de la factura)*\n`;
             }
 
             return message;
@@ -1060,7 +1060,6 @@
         function copyMessageToClipboard() {
             const text = buildWhatsAppText();
             
-            // Standard fallback using temporary textarea for iframe safety
             const tempTextArea = document.createElement("textarea");
             tempTextArea.value = text;
             document.body.appendChild(tempTextArea);
