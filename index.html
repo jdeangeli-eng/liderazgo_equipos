@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Diplomatura Universitaria en Liderazgo y Gestión de Equipos | Mundos E & UNC</title>
+    <title>Inscripción - Diplomatura Universitaria en Liderazgo y Gestión de Equipos | Mundos E & UNC</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: Inter & Plus Jakarta Sans -->
@@ -23,7 +23,7 @@
                             500: '#4338ca',
                             600: '#3730a3',
                             700: '#312e81',
-                            accent: '#84cc16', // Neon lime accent from Mundos E brochure
+                            accent: '#84cc16', // Lime accent
                             accentHover: '#65a30d',
                             dark: '#0b0f19',
                             card: '#111827'
@@ -44,27 +44,55 @@
             -webkit-text-fill-color: transparent;
         }
         .hero-bg {
-            background: radial-gradient(circle at 70% 20%, rgba(99, 102, 241, 0.15) 0%, rgba(11, 15, 25, 1) 70%);
+            background: radial-gradient(circle at 70% 20%, rgba(99, 102, 241, 0.18) 0%, rgba(11, 15, 25, 1) 75%);
         }
         .glow-effect {
-            box-shadow: 0 0 35px -5px rgba(99, 102, 241, 0.3);
+            box-shadow: 0 0 35px -5px rgba(132, 204, 22, 0.25);
+        }
+        .glass-card {
+            background: rgba(15, 23, 42, 0.85);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #090d16;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 4px;
         }
     </style>
 </head>
-<body class="bg-slate-950 text-slate-100 font-sans antialiased selection:bg-indigo-500 selection:text-white">
+<body class="bg-slate-950 text-slate-100 font-sans antialiased selection:bg-lime-400 selection:text-slate-950 custom-scrollbar">
 
-    <!-- TOP ADVISOR BANNER -->
-    <div class="bg-gradient-to-r from-indigo-900 via-indigo-800 to-purple-900 text-slate-200 text-xs md:text-sm py-2 px-4 border-b border-indigo-700/50">
+    <!-- Custom Toast Notification Box -->
+    <div id="toastNotification" class="fixed top-5 right-5 z-50 transform translate-x-full transition-transform duration-300 max-w-md bg-slate-900 border border-lime-500/50 text-white p-4 rounded-xl shadow-2xl flex items-start space-x-3">
+        <div id="toastIcon" class="p-1 bg-lime-500/20 text-lime-400 rounded-lg">
+            <i data-lucide="check-circle" class="w-5 h-5"></i>
+        </div>
+        <div>
+            <h4 id="toastTitle" class="font-bold text-sm text-lime-400">Notificación</h4>
+            <p id="toastMessage" class="text-xs text-slate-300 mt-0.5">Mensaje del sistema.</p>
+        </div>
+    </div>
+
+    <!-- TOP ANNOUNCEMENT BANNER -->
+    <div class="bg-gradient-to-r from-indigo-900 via-purple-900 to-indigo-950 text-slate-200 text-xs md:text-sm py-2 px-4 border-b border-indigo-700/50 sticky top-0 z-50">
         <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-2">
             <div class="flex items-center space-x-2">
-                <span class="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                <span class="font-medium">Inscripciones Abiertas • Admisión por cupos limitados</span>
+                <span class="inline-block w-2.5 h-2.5 rounded-full bg-lime-400 animate-ping"></span>
+                <span class="font-semibold text-lime-300">Edición cLGE2603ON</span>
+                <span class="text-slate-400">|</span>
+                <span class="font-medium">Inicio: 24 de Septiembre de 2026 • Jueves 19:30 a 21:30 hs. (ARG)</span>
             </div>
             <div class="flex items-center space-x-4 text-xs">
-                <span>Asesor Académico Asignado: <strong class="text-white">Jorge De Angeli</strong></span>
+                <span class="hidden md:inline">Asesor Académico: <strong class="text-white">Jorge De Angeli</strong></span>
                 <a href="https://wa.me/5493516573170?text=Hola%20Jorge,%20quisiera%20consultar%20sobre%20la%20Diplomatura%20en%20Liderazgo%20y%20Gestión%20de%20Equipos." 
                    target="_blank" 
-                   class="inline-flex items-center space-x-1 text-lime-400 hover:text-lime-300 font-semibold underline underline-offset-2">
+                   class="inline-flex items-center space-x-1.5 text-lime-400 hover:text-lime-300 font-bold bg-slate-900/60 px-2.5 py-1 rounded-full border border-lime-500/30">
                     <i data-lucide="phone" class="w-3.5 h-3.5"></i>
                     <span>+54 9 351 657-3170</span>
                 </a>
@@ -73,11 +101,11 @@
     </div>
 
     <!-- NAVBAR -->
-    <nav class="sticky top-0 z-40 bg-slate-950/80 backdrop-blur-md border-b border-slate-800">
+    <nav class="bg-slate-950/90 backdrop-blur-md border-b border-slate-800 sticky top-9 z-40">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between items-center h-20">
                 <!-- Logos -->
-                <div class="flex items-center space-x-3 sm:space-x-6">
+                <a href="#" class="flex items-center space-x-3 sm:space-x-5">
                     <div class="flex items-center space-x-2">
                         <span class="text-xl sm:text-2xl font-extrabold tracking-tight text-white font-display">
                             mundos <span class="text-lime-400">E</span>
@@ -85,198 +113,417 @@
                     </div>
                     <div class="h-6 w-px bg-slate-700"></div>
                     <div class="flex flex-col">
-                        <span class="text-xs font-bold text-slate-300 tracking-wider uppercase">UNC</span>
+                        <span class="text-xs font-bold text-slate-200 tracking-wider uppercase">UNC</span>
                         <span class="text-[10px] text-slate-400 font-medium">FCEFYN</span>
                     </div>
-                </div>
+                </a>
 
                 <!-- Navigation Links -->
                 <div class="hidden lg:flex items-center space-x-8 text-sm font-medium text-slate-300">
+                    <a href="#inscripcion" class="text-lime-400 hover:text-lime-300 font-bold transition flex items-center gap-1">
+                        <i data-lucide="edit-3" class="w-4 h-4"></i> Inscripción
+                    </a>
+                    <a href="#opciones-pago" class="hover:text-lime-400 transition">Planes de Pago</a>
                     <a href="#programa" class="hover:text-lime-400 transition">Programa</a>
                     <a href="#modulos" class="hover:text-lime-400 transition">Módulos</a>
-                    <a href="#docentes" class="hover:text-lime-400 transition">Entrenadores</a>
-                    <a href="#beneficios" class="hover:text-lime-400 transition">Beneficios</a>
-                    <a href="#asesor" class="hover:text-lime-400 transition">Tu Asesor</a>
+                    <a href="#docentes" class="hover:text-lime-400 transition">Docentes</a>
+                    <a href="#asesor" class="hover:text-lime-400 transition">Contacto</a>
                 </div>
 
-                <!-- Action Button -->
+                <!-- Action Buttons -->
                 <div class="flex items-center space-x-3">
-                    <a href="https://wa.me/5493516573170?text=Hola%20Jorge,%20quiero%20solicitar%20el%20folleto%20e%20información%20de%20aranceles." 
+                    <a href="https://wa.me/5493516573170?text=Hola%20Jorge,%20tengo%20consultas%20por%20otras%20opciones%20de%20pago%20con%20tarjeta%20de%20crédito." 
                        target="_blank"
-                       class="hidden sm:inline-flex items-center justify-center px-4 py-2.5 rounded-xl text-xs font-bold text-slate-900 bg-lime-400 hover:bg-lime-300 transition shadow-lg shadow-lime-500/10">
-                        <i data-lucide="message-square" class="w-4 h-4 mr-1.5"></i>
-                        Consultar Aranceles
+                       class="hidden md:inline-flex items-center justify-center px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-300 border border-slate-700 hover:border-lime-400 hover:text-white transition">
+                        <i data-lucide="credit-card" class="w-3.5 h-3.5 mr-1.5 text-lime-400"></i>
+                        Otras Tarjetas
                     </a>
-                    <button onclick="openModal()" class="lg:hidden p-2 text-slate-300 hover:text-white">
-                        <i data-lucide="menu" class="w-6 h-6"></i>
-                    </button>
+                    <a href="#inscripcion" 
+                       class="inline-flex items-center justify-center px-5 py-2.5 rounded-xl text-xs font-extrabold text-slate-950 bg-lime-400 hover:bg-lime-300 transition shadow-lg shadow-lime-500/20">
+                        <i data-lucide="check-square" class="w-4 h-4 mr-1.5"></i>
+                        Inscribirme Ahora
+                    </a>
                 </div>
             </div>
         </div>
     </nav>
 
     <!-- HERO SECTION -->
-    <section class="relative pt-12 pb-20 md:pt-20 md:pb-32 overflow-hidden hero-bg">
+    <section class="relative pt-8 pb-16 md:pt-14 md:pb-24 overflow-hidden hero-bg">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-                
-                <!-- Left Content -->
-                <div class="lg:col-span-7 space-y-6 text-left">
-                    <div class="inline-flex items-center space-x-2 bg-indigo-950/80 border border-indigo-500/30 rounded-full px-4 py-1.5 text-xs text-indigo-300">
-                        <span class="bg-lime-400 text-slate-950 px-2 py-0.5 rounded-full font-bold text-[10px] uppercase">TODO CON IA</span>
-                        <span>Certificación Oficial Universitariamente Avalada</span>
-                    </div>
-
-                    <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-white font-display tracking-tight leading-tight">
-                        Diplomatura Universitaria en <br class="hidden sm:block">
-                        <span class="gradient-text">Liderazgo y Gestión de Equipos</span>
-                    </h1>
-
-                    <p class="text-lg text-slate-300 max-w-2xl font-normal leading-relaxed">
-                        Liderazgo Ejecutivo 4.0: Un programa diseñado para integrar <strong class="text-white">criterio humano, datos e Inteligencia Artificial</strong> en la toma de decisiones, la gestión del cambio y el desarrollo del talento en contextos complejos.
-                    </p>
-
-                    <!-- Key Badges -->
-                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
-                        <div class="bg-slate-900/90 border border-slate-800 p-3 rounded-xl">
-                            <i data-lucide="video" class="w-5 h-5 text-indigo-400 mb-1"></i>
-                            <div class="text-xs text-slate-400">Modalidad</div>
-                            <div class="text-sm font-bold text-white">Online En Vivo</div>
-                        </div>
-                        <div class="bg-slate-900/90 border border-slate-800 p-3 rounded-xl">
-                            <i data-lucide="calendar" class="w-5 h-5 text-lime-400 mb-1"></i>
-                            <div class="text-xs text-slate-400">Duración</div>
-                            <div class="text-sm font-bold text-white">5 Meses (20 encont.)</div>
-                        </div>
-                        <div class="bg-slate-900/90 border border-slate-800 p-3 rounded-xl">
-                            <i data-lucide="award" class="w-5 h-5 text-purple-400 mb-1"></i>
-                            <div class="text-xs text-slate-400">Certificación</div>
-                            <div class="text-sm font-bold text-white">UNC + Mundos E</div>
-                        </div>
-                        <div class="bg-slate-900/90 border border-slate-800 p-3 rounded-xl">
-                            <i data-lucide="clock" class="w-5 h-5 text-sky-400 mb-1"></i>
-                            <div class="text-xs text-slate-400">Carga Horaria</div>
-                            <div class="text-sm font-bold text-white">40h Cursado + Práctica</div>
-                        </div>
-                    </div>
-
-                    <!-- CTA Buttons -->
-                    <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-4">
-                        <a href="https://wa.me/5493516573170?text=Hola%20Jorge,%20quiero%20recibir%20información%20detallada%20y%20aranceles%20de%20la%20Diplomatura%20en%20Liderazgo." 
-                           target="_blank"
-                           class="inline-flex items-center justify-center px-6 py-4 rounded-xl text-base font-bold text-slate-950 bg-lime-400 hover:bg-lime-300 transition shadow-xl shadow-lime-500/20 group">
-                            <i data-lucide="message-circle" class="w-5 h-5 mr-2 fill-slate-950"></i>
-                            Hablar con Jorge De Angeli (WhatsApp)
-                            <i data-lucide="arrow-right" class="w-5 h-5 ml-2 group-hover:translate-x-1 transition"></i>
-                        </a>
-
-                        <a href="#modulos" 
-                           class="inline-flex items-center justify-center px-6 py-4 rounded-xl text-base font-semibold text-slate-300 bg-slate-900 hover:bg-slate-800 border border-slate-700 transition">
-                            Ver Plan de Estudios
-                        </a>
-                    </div>
-
-                    <!-- Direct contact highlight -->
-                    <div class="flex items-center space-x-3 text-xs text-slate-400 pt-2">
-                        <div class="flex -space-x-2 overflow-hidden">
-                            <div class="inline-block h-8 w-8 rounded-full ring-2 ring-slate-900 bg-indigo-600 flex items-center justify-center text-white font-bold text-xs">JD</div>
-                        </div>
-                        <p>Atención directa y personalizada con <strong>Jorge De Angeli</strong>, Asesor Educativo y Admisiones Académicas.</p>
-                    </div>
+            
+            <div class="text-center max-w-4xl mx-auto space-y-4 mb-10">
+                <div class="inline-flex items-center space-x-2 bg-indigo-950/80 border border-indigo-500/40 rounded-full px-4 py-1.5 text-xs text-indigo-300 shadow-md">
+                    <span class="bg-lime-400 text-slate-950 px-2.5 py-0.5 rounded-full font-extrabold text-[10px] uppercase">INSCRIPCIONES ABIERTAS 2026</span>
+                    <span>Diplomatura Universitaria Oficial UNC + Mundos E</span>
                 </div>
 
-                <!-- Right Lead Form Card -->
-                <div class="lg:col-span-5">
-                    <div class="bg-slate-900/90 border border-slate-800 p-6 sm:p-8 rounded-2xl shadow-2xl relative glow-effect">
-                        <div class="absolute -top-3 right-6 bg-indigo-600 text-white text-[10px] uppercase font-extrabold px-3 py-1 rounded-full tracking-wider shadow">
-                            Asesoría Académica Directa
+                <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-white font-display tracking-tight leading-tight">
+                    Diplomatura Universitaria en <br class="hidden sm:block">
+                    <span class="gradient-text">Liderazgo y Gestión de Equipos</span>
+                </h1>
+
+                <p class="text-base sm:text-lg text-slate-300 max-w-3xl mx-auto font-normal leading-relaxed">
+                    Edición <strong class="text-lime-400">cLGE2603ON</strong> | Inicio <strong class="text-white">24 de Septiembre de 2026</strong> • Cursado los <strong class="text-white">jueves de 19:30 a 21:30 hs. (ARG)</strong>. Potencia tu gestión integrando Inteligencia Artificial, datos y visión sistémica humana.
+                </p>
+
+                <!-- Quick Stats -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4 max-w-3xl mx-auto">
+                    <div class="bg-slate-900/90 border border-slate-800 p-3 rounded-2xl">
+                        <div class="text-xs text-slate-400">Cursado</div>
+                        <div class="text-sm font-bold text-lime-400">Jueves 19:30 - 21:30 hs</div>
+                    </div>
+                    <div class="bg-slate-900/90 border border-slate-800 p-3 rounded-2xl">
+                        <div class="text-xs text-slate-400">Modalidad</div>
+                        <div class="text-sm font-bold text-white">Online En Vivo</div>
+                    </div>
+                    <div class="bg-slate-900/90 border border-slate-800 p-3 rounded-2xl">
+                        <div class="text-xs text-slate-400">Duración</div>
+                        <div class="text-sm font-bold text-indigo-300">5 Meses (20 encont.)</div>
+                    </div>
+                    <div class="bg-slate-900/90 border border-slate-800 p-3 rounded-2xl">
+                        <div class="text-xs text-slate-400">Certificación</div>
+                        <div class="text-sm font-bold text-amber-400">UNC + Mundos E</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MAIN INSCRIPCIÓN SECTION -->
+            <div id="inscripcion" class="max-w-5xl mx-auto mt-6">
+                <div class="bg-slate-900/95 border-2 border-lime-500/40 p-6 sm:p-10 rounded-3xl shadow-2xl relative glow-effect backdrop-blur-xl">
+                    
+                    <div class="flex flex-col md:flex-row md:items-center justify-between border-b border-slate-800 pb-6 mb-8 gap-4">
+                        <div>
+                            <span class="bg-lime-400/10 text-lime-400 border border-lime-500/30 text-xs px-3 py-1 rounded-full font-bold uppercase tracking-wider">
+                                Formulario de Inscripción Directa
+                            </span>
+                            <h2 class="text-2xl sm:text-3xl font-extrabold text-white font-display mt-2">
+                                Completa tus Datos para Inscribirte
+                            </h2>
+                            <p class="text-slate-400 text-xs sm:text-sm mt-1">
+                                Al presionar enviar, tus datos se estructurarán automáticamente y se abrirá WhatsApp para formalizar la reserva de vacante con tu Asesor Académico <strong class="text-slate-200">Jorge De Angeli</strong>.
+                            </p>
+                        </div>
+                        <div class="flex-shrink-0 bg-slate-950 p-4 rounded-2xl border border-slate-800 text-right hidden sm:block">
+                            <span class="text-[11px] text-slate-400 block">Código de Cohorte:</span>
+                            <span class="text-base font-extrabold text-lime-400">cLGE2603ON</span>
+                        </div>
+                    </div>
+
+                    <form id="enrollmentForm" onsubmit="submitEnrollment(event)" class="space-y-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            
+                            <!-- Nombre y Apellido -->
+                            <div>
+                                <label for="fullName" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">
+                                    Nombre y Apellido <span class="text-lime-400">*</span>
+                                </label>
+                                <div class="relative">
+                                    <input type="text" id="fullName" required placeholder="Ej: Juan Pérez" 
+                                           class="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-lime-400 focus:ring-1 focus:ring-lime-400 transition placeholder-slate-600">
+                                    <i data-lucide="user" class="w-4 h-4 absolute right-3.5 top-3.5 text-slate-500"></i>
+                                </div>
+                            </div>
+
+                            <!-- Nro de Documento -->
+                            <div>
+                                <label for="docNumber" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">
+                                    Nro. de Documento (DNI / Pasaporte) <span class="text-lime-400">*</span>
+                                </label>
+                                <div class="relative">
+                                    <input type="text" id="docNumber" required placeholder="Ej: 35123456" 
+                                           class="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-lime-400 focus:ring-1 focus:ring-lime-400 transition placeholder-slate-600">
+                                    <i data-lucide="file-badge" class="w-4 h-4 absolute right-3.5 top-3.5 text-slate-500"></i>
+                                </div>
+                            </div>
+
+                            <!-- Teléfono -->
+                            <div>
+                                <label for="phone" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">
+                                    Teléfono / WhatsApp <span class="text-lime-400">*</span>
+                                </label>
+                                <div class="relative">
+                                    <input type="tel" id="phone" required placeholder="Ej: +54 9 351 123 4567" 
+                                           class="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-lime-400 focus:ring-1 focus:ring-lime-400 transition placeholder-slate-600">
+                                    <i data-lucide="phone" class="w-4 h-4 absolute right-3.5 top-3.5 text-slate-500"></i>
+                                </div>
+                            </div>
+
+                            <!-- Correo Electrónico -->
+                            <div>
+                                <label for="email" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">
+                                    Correo Electrónico <span class="text-lime-400">*</span>
+                                </label>
+                                <div class="relative">
+                                    <input type="email" id="email" required placeholder="ejemplo@correo.com" 
+                                           class="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-lime-400 focus:ring-1 focus:ring-lime-400 transition placeholder-slate-600">
+                                    <i data-lucide="mail" class="w-4 h-4 absolute right-3.5 top-3.5 text-slate-500"></i>
+                                </div>
+                            </div>
                         </div>
 
-                        <div class="text-center mb-6">
-                            <h3 class="text-xl font-bold text-white">Solicita Información y Programa</h3>
-                            <p class="text-slate-400 text-xs mt-1">Completa el formulario para recibir el plan detallado y promociones vigentes directamente por Jorge De Angeli.</p>
+                        <!-- Opción de Pago Elegida -->
+                        <div class="pt-2">
+                            <label for="paymentOption" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">
+                                Opción de Pago Elegida <span class="text-lime-400">*</span>
+                            </label>
+                            <select id="paymentOption" onchange="updatePaymentSummary()" required 
+                                    class="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-3.5 text-xs sm:text-sm text-slate-100 focus:outline-none focus:border-lime-400 focus:ring-1 focus:ring-lime-400 transition cursor-pointer">
+                                <option value="1) Pago único por transferencia de $ 636.752.- (Incluye BECA 30%OFF + matrícula de inscripción 100% bonificada).">
+                                    1) Pago único por transferencia de $ 636.752.- (Incluye BECA 30%OFF + matrícula 100% bonificada)
+                                </option>
+                                <option value="2) 3 cuotas fijas de $ 239.504.-">
+                                    2) 3 cuotas fijas de $ 239.504.-
+                                </option>
+                                <option value="3) 6 cuotas fijas de $ 131.341.-">
+                                    3) 6 cuotas fijas de $ 131.341.-
+                                </option>
+                                <option value="4) 12 cuotas fijas de $ 78.708.- con tarjeta de crédito.">
+                                    4) 12 cuotas fijas de $ 78.708.- con tarjeta de crédito
+                                </option>
+                            </select>
+                            
+                            <!-- Consult for other credit cards link -->
+                            <div class="flex justify-end mt-2">
+                                <a href="https://wa.me/5493516573170?text=Hola%20Jorge,%20quisiera%20consultar%20por%20otras%20opciones%20de%20pago%20con%20tarjeta%20de%20crédito." 
+                                   target="_blank" 
+                                   class="inline-flex items-center text-xs text-lime-400 hover:text-lime-300 font-semibold underline underline-offset-4">
+                                    <i data-lucide="help-circle" class="w-3.5 h-3.5 mr-1"></i>
+                                    ¿Consultar por otras opciones de pago con tarjeta de crédito?
+                                </a>
+                            </div>
                         </div>
 
-                        <form id="leadForm" onsubmit="handleFormSubmit(event)" class="space-y-4">
-                            <div>
-                                <label class="block text-xs font-medium text-slate-300 mb-1">Nombre Completo *</label>
-                                <input type="text" id="formName" required placeholder="Ej: Maria Gonzalez" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-lime-400 transition">
+                        <!-- Option Highlight Box -->
+                        <div id="paymentSummaryCard" class="bg-indigo-950/40 border border-indigo-500/30 p-4 rounded-2xl flex items-start space-x-3">
+                            <div class="p-2 bg-indigo-600/20 text-lime-400 rounded-xl">
+                                <i data-lucide="shield-check" class="w-5 h-5"></i>
+                            </div>
+                            <div class="text-xs">
+                                <span class="font-bold text-white block">Resumen del Plan Seleccionado:</span>
+                                <span id="paymentSummaryText" class="text-slate-300 font-medium">
+                                    Pago único promocional con 30% OFF aplicado por transferencia bancaria. Matrícula 100% bonificada.
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Factura Section -->
+                        <div class="pt-2 border-t border-slate-800">
+                            <label class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-3">
+                                Tipo de Facturación Requerida <span class="text-lime-400">*</span>
+                            </label>
+                            
+                            <div class="grid grid-cols-3 gap-3">
+                                <label class="flex items-center justify-center p-3 rounded-xl bg-slate-950 border border-slate-800 hover:border-lime-400 cursor-pointer transition">
+                                    <input type="radio" name="facturaType" value="Factura B (Consumidor Final)" checked onchange="toggleFacturaDetail()" class="accent-lime-400 mr-2">
+                                    <span class="text-xs sm:text-sm font-semibold text-white">Factura B</span>
+                                </label>
+                                <label class="flex items-center justify-center p-3 rounded-xl bg-slate-950 border border-slate-800 hover:border-lime-400 cursor-pointer transition">
+                                    <input type="radio" name="facturaType" value="Factura A (Inscripto / Empresa)" onchange="toggleFacturaDetail()" class="accent-lime-400 mr-2">
+                                    <span class="text-xs sm:text-sm font-semibold text-white">Factura A</span>
+                                </label>
+                                <label class="flex items-center justify-center p-3 rounded-xl bg-slate-950 border border-slate-800 hover:border-lime-400 cursor-pointer transition">
+                                    <input type="radio" name="facturaType" value="Factura C" onchange="toggleFacturaDetail()" class="accent-lime-400 mr-2">
+                                    <span class="text-xs sm:text-sm font-semibold text-white">Factura C</span>
+                                </label>
                             </div>
 
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                                <div>
-                                    <label class="block text-xs font-medium text-slate-300 mb-1">WhatsApp / Teléfono *</label>
-                                    <input type="tel" id="formPhone" required placeholder="+54 9 ..." class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-lime-400 transition">
+                            <!-- Conditional Factura A Box & Alert -->
+                            <div id="facturaANotice" class="mt-4 p-4 bg-amber-950/30 border border-amber-500/40 rounded-2xl text-xs text-amber-200 space-y-3 hidden">
+                                <div class="flex items-start space-x-2">
+                                    <i data-lucide="alert-triangle" class="w-5 h-5 text-amber-400 flex-shrink-0 mt-0.5"></i>
+                                    <div>
+                                        <p class="font-bold text-amber-300">Nota para Solicitantes de Factura Tipo "A":</p>
+                                        <p class="mt-1 text-slate-300">
+                                            Si tu elección es Factura Tipo "A", adjunta al mensaje de WhatsApp la información impositiva pertinente (Constancia de CUIT) para la emisión de la factura correspondiente.
+                                        </p>
+                                    </div>
                                 </div>
-                                <div>
-                                    <label class="block text-xs font-medium text-slate-300 mb-1">Email *</label>
-                                    <input type="email" id="formEmail" required placeholder="tu@email.com" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-lime-400 transition">
+
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+                                    <div>
+                                        <label class="block text-[11px] font-medium text-slate-300 mb-1">CUIT Empresa / Titular</label>
+                                        <input type="text" id="cuitNumber" placeholder="Ej: 30-71123456-8" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-amber-400">
+                                    </div>
+                                    <div>
+                                        <label class="block text-[11px] font-medium text-slate-300 mb-1">Razón Social</label>
+                                        <input type="text" id="razonSocial" placeholder="Ej: Empresa S.A." class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-amber-400">
+                                    </div>
                                 </div>
                             </div>
+                        </div>
 
-                            <div>
-                                <label class="block text-xs font-medium text-slate-300 mb-1">¿Cuál es tu rol o puesto actual?</label>
-                                <select id="formRole" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3.5 py-2.5 text-sm text-slate-300 focus:outline-none focus:border-lime-400 transition">
-                                    <option value="Líder de Equipo / Manager">Líder de Equipo / Team Leader / Manager</option>
-                                    <option value="Jefe o Coordinador">Jefe / Coordinador de Área</option>
-                                    <option value="Project Manager">Project Manager / Scrum Master</option>
-                                    <option value="Profesional sin personas a cargo">Profesional sin personas a cargo</option>
-                                    <option value="Recursos Humanos / People">RRHH / Gestión de Personas</option>
-                                    <option value="Empresa / Capacitación Corporativa">Inscripción Corporativa para Empresa</option>
-                                </select>
-                            </div>
+                        <!-- Notice preview message -->
+                        <div class="bg-slate-950 p-4 rounded-2xl border border-slate-800 text-xs text-slate-400">
+                            <span class="font-bold text-lime-400 block mb-1">Mensaje oficial a enviar por WhatsApp:</span>
+                            <blockquote id="messagePreview" class="italic text-slate-300 border-l-2 border-lime-400 pl-3 py-1 bg-slate-900/50 rounded-r-lg">
+                                "Quiero inscribirme en la Diplomatura Universitaria en Liderazgo y Gestión de Equipos - Edición cLGE2603ON - que inicia el 24 de setiembre de 2026 y se cursa los jueves de 19:30 a 21:30 hs. (ARG)..."
+                            </blockquote>
+                        </div>
 
-                            <div>
-                                <label class="block text-xs font-medium text-slate-300 mb-1">Consulta o Comentario adicional</label>
-                                <textarea id="formMessage" rows="2" placeholder="Me interesa conocer opciones de pago o bonificaciones especiales..." class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-lime-400 transition"></textarea>
-                            </div>
-
-                            <button type="submit" class="w-full py-3.5 px-4 bg-gradient-to-r from-lime-400 to-emerald-400 hover:from-lime-300 hover:to-emerald-300 text-slate-950 font-bold text-sm rounded-xl transition shadow-lg flex items-center justify-center space-x-2">
-                                <i data-lucide="send" class="w-4 h-4"></i>
-                                <span>Enviar Consulta a Jorge De Angeli</span>
+                        <!-- Submit Buttons -->
+                        <div class="flex flex-col sm:flex-row items-center gap-4 pt-2">
+                            <button type="submit" 
+                                    class="w-full sm:w-2/3 py-4 px-6 bg-gradient-to-r from-lime-400 via-lime-300 to-emerald-400 hover:from-lime-300 hover:to-emerald-300 text-slate-950 font-extrabold text-base rounded-2xl transition shadow-xl shadow-lime-500/20 flex items-center justify-center space-x-2 group">
+                                <i data-lucide="send" class="w-5 h-5 fill-slate-950 group-hover:scale-110 transition"></i>
+                                <span>Enviar Inscripción por WhatsApp</span>
                             </button>
 
-                            <p class="text-[10px] text-center text-slate-500">
-                                Tus datos serán enviados directamente a Jorge De Angeli (Mundos E / UNC) para dar respuesta a tu solicitud.
-                            </p>
-                        </form>
+                            <button type="button" onclick="copyMessageToClipboard()" 
+                                    class="w-full sm:w-1/3 py-4 px-4 bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 font-bold text-xs rounded-2xl transition flex items-center justify-center space-x-2">
+                                <i data-lucide="copy" class="w-4 h-4"></i>
+                                <span>Copiar Mensaje</span>
+                            </button>
+                        </div>
+
+                        <p class="text-[11px] text-center text-slate-400">
+                            Atención personalizada directa por <strong>Jorge De Angeli</strong> (Asesor Académico Mundos E / UNC).
+                        </p>
+                    </form>
+
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- PAYMENT OPTIONS VISUAL CARDS -->
+    <section id="opciones-pago" class="py-16 bg-slate-900/60 border-y border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="text-xs font-bold text-lime-400 uppercase tracking-widest">Inversión y Financiación</span>
+                <h2 class="text-3xl font-extrabold text-white font-display mt-1">Planes de Pago Disponibles</h2>
+                <p class="text-slate-400 text-sm mt-2">
+                    Selecciona la modalidad que mejor se adapte a tus necesidades. Incluye beca promocional por inscripción anticipada.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                
+                <!-- Option 1 -->
+                <div class="bg-slate-950 border-2 border-lime-500/50 p-6 rounded-3xl relative flex flex-col justify-between shadow-lg hover:border-lime-400 transition">
+                    <span class="absolute -top-3 right-4 bg-lime-400 text-slate-950 font-extrabold text-[10px] px-3 py-1 rounded-full uppercase">
+                        MEJOR OPCIÓN - 30% OFF
+                    </span>
+                    <div>
+                        <div class="text-xs font-bold text-lime-400 uppercase tracking-wider">Opción 1</div>
+                        <h3 class="text-xl font-extrabold text-white mt-1">Pago Único</h3>
+                        <p class="text-3xl font-black text-lime-400 my-4">$ 636.752.-</p>
+                        <ul class="text-xs text-slate-300 space-y-2 mb-6">
+                            <li class="flex items-center"><i data-lucide="check" class="w-4 h-4 text-lime-400 mr-2"></i> Transferencia bancaria</li>
+                            <li class="flex items-center"><i data-lucide="check" class="w-4 h-4 text-lime-400 mr-2"></i> Incluye BECA 30% OFF</li>
+                            <li class="flex items-center"><i data-lucide="check" class="w-4 h-4 text-lime-400 mr-2"></i> Matrícula 100% bonificada</li>
+                        </ul>
                     </div>
+                    <button onclick="selectOptionInForm(1)" class="w-full py-2.5 bg-lime-400 text-slate-950 font-extrabold text-xs rounded-xl hover:bg-lime-300 transition">
+                        Elegir Esta Opción
+                    </button>
+                </div>
+
+                <!-- Option 2 -->
+                <div class="bg-slate-950 border border-slate-800 p-6 rounded-3xl flex flex-col justify-between hover:border-slate-700 transition">
+                    <div>
+                        <div class="text-xs font-bold text-indigo-400 uppercase tracking-wider">Opción 2</div>
+                        <h3 class="text-xl font-extrabold text-white mt-1">3 Cuotas Fijas</h3>
+                        <p class="text-3xl font-black text-white my-4">$ 239.504<span class="text-xs font-normal text-slate-400">/mes</span></p>
+                        <ul class="text-xs text-slate-300 space-y-2 mb-6">
+                            <li class="flex items-center"><i data-lucide="check" class="w-4 h-4 text-indigo-400 mr-2"></i> 3 pagos mensuales fijos</li>
+                            <li class="flex items-center"><i data-lucide="check" class="w-4 h-4 text-indigo-400 mr-2"></i> Cuotas fijas sin sorpresas</li>
+                            <li class="flex items-center"><i data-lucide="check" class="w-4 h-4 text-indigo-400 mr-2"></i> Inscripción inmediata</li>
+                        </ul>
+                    </div>
+                    <button onclick="selectOptionInForm(2)" class="w-full py-2.5 bg-slate-800 text-white font-bold text-xs rounded-xl hover:bg-slate-700 transition">
+                        Elegir Esta Opción
+                    </button>
+                </div>
+
+                <!-- Option 3 -->
+                <div class="bg-slate-950 border border-slate-800 p-6 rounded-3xl flex flex-col justify-between hover:border-slate-700 transition">
+                    <div>
+                        <div class="text-xs font-bold text-purple-400 uppercase tracking-wider">Opción 3</div>
+                        <h3 class="text-xl font-extrabold text-white mt-1">6 Cuotas Fijas</h3>
+                        <p class="text-3xl font-black text-white my-4">$ 131.341<span class="text-xs font-normal text-slate-400">/mes</span></p>
+                        <ul class="text-xs text-slate-300 space-y-2 mb-6">
+                            <li class="flex items-center"><i data-lucide="check" class="w-4 h-4 text-purple-400 mr-2"></i> 6 pagos mensuales fijos</li>
+                            <li class="flex items-center"><i data-lucide="check" class="w-4 h-4 text-purple-400 mr-2"></i> Facilidad de financiamiento</li>
+                            <li class="flex items-center"><i data-lucide="check" class="w-4 h-4 text-purple-400 mr-2"></i> Incluye cursado completo</li>
+                        </ul>
+                    </div>
+                    <button onclick="selectOptionInForm(3)" class="w-full py-2.5 bg-slate-800 text-white font-bold text-xs rounded-xl hover:bg-slate-700 transition">
+                        Elegir Esta Opción
+                    </button>
+                </div>
+
+                <!-- Option 4 -->
+                <div class="bg-slate-950 border border-slate-800 p-6 rounded-3xl flex flex-col justify-between hover:border-slate-700 transition">
+                    <div>
+                        <div class="text-xs font-bold text-sky-400 uppercase tracking-wider">Opción 4</div>
+                        <h3 class="text-xl font-extrabold text-white mt-1">12 Cuotas Tarjeta</h3>
+                        <p class="text-3xl font-black text-white my-4">$ 78.708<span class="text-xs font-normal text-slate-400">/mes</span></p>
+                        <ul class="text-xs text-slate-300 space-y-2 mb-6">
+                            <li class="flex items-center"><i data-lucide="check" class="w-4 h-4 text-sky-400 mr-2"></i> 12 cuotas con tarjeta de crédito</li>
+                            <li class="flex items-center"><i data-lucide="check" class="w-4 h-4 text-sky-400 mr-2"></i> Mínimo impacto mensual</li>
+                            <li class="flex items-center"><i data-lucide="check" class="w-4 h-4 text-sky-400 mr-2"></i> Procesamiento rápido</li>
+                        </ul>
+                    </div>
+                    <button onclick="selectOptionInForm(4)" class="w-full py-2.5 bg-slate-800 text-white font-bold text-xs rounded-xl hover:bg-slate-700 transition">
+                        Elegir Esta Opción
+                    </button>
                 </div>
 
             </div>
+
+            <!-- Other Credit Card Consultation Bar -->
+            <div class="mt-8 bg-gradient-to-r from-indigo-950 via-slate-900 to-indigo-950 border border-indigo-700/50 p-6 rounded-2xl flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div class="flex items-center space-x-4">
+                    <div class="p-3 bg-lime-400/20 text-lime-400 rounded-2xl">
+                        <i data-lucide="credit-card" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-white text-sm">¿Necesitas conocer otras opciones de pago con tarjeta de crédito?</h4>
+                        <p class="text-xs text-slate-300">Consulta con Jorge De Angeli por promociones bancarias específicas y planes especiales.</p>
+                    </div>
+                </div>
+                <a href="https://wa.me/5493516573170?text=Hola%20Jorge,%20quisiera%20consultar%20por%20otras%20opciones%20de%20pago%20con%20tarjeta%20de%20crédito%20para%20la%20Diplomatura%20en%20Liderazgo." 
+                   target="_blank"
+                   class="px-5 py-3 bg-lime-400 hover:bg-lime-300 text-slate-950 font-extrabold text-xs rounded-xl transition whitespace-nowrap shadow-md">
+                    Consultar Otras Opciones de Tarjeta
+                </a>
+            </div>
+
         </div>
     </section>
 
     <!-- COMPANIES BANNER -->
-    <section class="py-10 bg-slate-900/50 border-y border-slate-800/80">
+    <section class="py-10 bg-slate-950">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <p class="text-center text-xs font-bold uppercase tracking-widest text-slate-400 mb-6">
-                Organizaciones que confían en la formación de Mundos E y UNC
+                Organizaciones que confían en la formación de Mundos E y la Universidad Nacional de Córdoba
             </p>
-            <div class="flex flex-wrap justify-center items-center gap-6 sm:gap-12 opacity-75 grayscale hover:grayscale-0 transition-all duration-300 text-slate-300 font-bold text-sm sm:text-base">
-                <span class="px-3 py-1 bg-slate-800/50 rounded-lg">Mercado Libre</span>
-                <span class="px-3 py-1 bg-slate-800/50 rounded-lg">Globant</span>
-                <span class="px-3 py-1 bg-slate-800/50 rounded-lg">Renault</span>
-                <span class="px-3 py-1 bg-slate-800/50 rounded-lg">Naranja X</span>
-                <span class="px-3 py-1 bg-slate-800/50 rounded-lg">SanTex</span>
-                <span class="px-3 py-1 bg-slate-800/50 rounded-lg">Lemon Cash</span>
-                <span class="px-3 py-1 bg-slate-800/50 rounded-lg">Bancor</span>
-                <span class="px-3 py-1 bg-slate-800/50 rounded-lg">Coca-Cola Andina</span>
-                <span class="px-3 py-1 bg-slate-800/50 rounded-lg">Claro</span>
+            <div class="flex flex-wrap justify-center items-center gap-4 sm:gap-8 opacity-80 text-slate-300 font-bold text-xs sm:text-sm">
+                <span class="px-4 py-2 bg-slate-900 rounded-xl border border-slate-800">Mercado Libre</span>
+                <span class="px-4 py-2 bg-slate-900 rounded-xl border border-slate-800">Globant</span>
+                <span class="px-4 py-2 bg-slate-900 rounded-xl border border-slate-800">Renault</span>
+                <span class="px-4 py-2 bg-slate-900 rounded-xl border border-slate-800">Naranja X</span>
+                <span class="px-4 py-2 bg-slate-900 rounded-xl border border-slate-800">SanTex</span>
+                <span class="px-4 py-2 bg-slate-900 rounded-xl border border-slate-800">Lemon Cash</span>
+                <span class="px-4 py-2 bg-slate-900 rounded-xl border border-slate-800">Bancor</span>
+                <span class="px-4 py-2 bg-slate-900 rounded-xl border border-slate-800">Coca-Cola Andina</span>
+                <span class="px-4 py-2 bg-slate-900 rounded-xl border border-slate-800">Claro</span>
             </div>
         </div>
     </section>
 
     <!-- PROGRAM OVERVIEW & BENEFITS -->
-    <section id="beneficios" class="py-20 bg-slate-950">
+    <section id="programa" class="py-20 bg-slate-950 border-t border-slate-800">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center max-w-3xl mx-auto mb-16">
-                <h2 class="text-xs font-bold text-lime-400 uppercase tracking-widest mb-2">Un enfoque integral y práctico</h2>
+                <h2 class="text-xs font-bold text-lime-400 uppercase tracking-widest mb-2">Un enfoque integral y moderno</h2>
                 <h3 class="text-3xl sm:text-4xl font-extrabold text-white font-display">
                     El Liderazgo como una Práctica Sistémica
                 </h3>
                 <p class="text-slate-400 mt-4 text-base">
-                    El rol del líder se entiende como generador de impacto en el desarrollo del equipo y en el desempeño organizacional, integrando criterio humano, evidencia, datos e Inteligencia Artificial.
+                    Un programa diseñado para integrar criterio humano, evidencia, datos e Inteligencia Artificial en la toma de decisiones, la gestión del cambio y el desarrollo del talento.
                 </p>
             </div>
 
@@ -361,7 +608,7 @@
                 <p class="text-slate-400 mt-2 text-sm">20 Encuentros Online en Vivo con dinámicas vivenciales, casos de negocio y workshops interactivos.</p>
             </div>
 
-            <!-- Modules List -->
+            <!-- Modules Accordion -->
             <div class="space-y-4">
 
                 <!-- Module 1 -->
@@ -475,86 +722,11 @@
                 </div>
 
             </div>
-
-            <!-- Download brochure banner -->
-            <div class="mt-8 bg-gradient-to-r from-indigo-950 to-slate-900 border border-indigo-800/40 p-6 rounded-2xl flex flex-col sm:flex-row items-center justify-between gap-4">
-                <div class="flex items-center space-x-4">
-                    <div class="p-3 bg-indigo-600/20 text-indigo-400 rounded-xl">
-                        <i data-lucide="file-text" class="w-6 h-6"></i>
-                    </div>
-                    <div>
-                        <h4 class="font-bold text-white text-sm">¿Deseas el PDF completo del Programa?</h4>
-                        <p class="text-xs text-slate-400">Solicítalo directamente a Jorge De Angeli por WhatsApp.</p>
-                    </div>
-                </div>
-                <a href="https://wa.me/5493516573170?text=Hola%20Jorge,%20me%20gustaría%20descargar%20o%20recibir%20el%20PDF%20con%20el%20programa%20completo." 
-                   target="_blank"
-                   class="px-5 py-2.5 bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs rounded-xl transition whitespace-nowrap">
-                    Solicitar Programa PDF
-                </a>
-            </div>
-
-        </div>
-    </section>
-
-    <!-- DESTINATARIOS -->
-    <section class="py-20 bg-slate-950">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-                <div class="lg:col-span-5 space-y-6">
-                    <span class="text-xs font-bold text-lime-400 uppercase tracking-widest">¿Para quién es este programa?</span>
-                    <h2 class="text-3xl font-extrabold text-white font-display">Diseñado para Líderes de Hoy y del Futuro</h2>
-                    <p class="text-slate-400 text-sm leading-relaxed">
-                        Dirigido a quienes buscan profesionalizar su liderazgo interno, tomar decisiones sustentadas en datos e inteligencia artificial y sostener un alto desempeño humano y organizacional.
-                    </p>
-                    <div class="space-y-3">
-                        <div class="flex items-start space-x-3">
-                            <i data-lucide="check-circle-2" class="w-5 h-5 text-lime-400 flex-shrink-0 mt-0.5"></i>
-                            <p class="text-sm text-slate-300"><strong>Líderes de Equipo y Mandos Medios:</strong> Jefes, coordinadores, team leaders y project managers que gestionan personas cotidianamente.</p>
-                        </div>
-                        <div class="flex items-start space-x-3">
-                            <i data-lucide="check-circle-2" class="w-5 h-5 text-lime-400 flex-shrink-0 mt-0.5"></i>
-                            <p class="text-sm text-slate-300"><strong>Líderes de Proyectos o Iniciativas:</strong> Profesionales que guían procesos o transformaciones sin tener necesariamente personas a cargo.</p>
-                        </div>
-                        <div class="flex items-start space-x-3">
-                            <i data-lucide="check-circle-2" class="w-5 h-5 text-lime-400 flex-shrink-0 mt-0.5"></i>
-                            <p class="text-sm text-slate-300"><strong>Futuros Líderes:</strong> Profesionales preparándose para asumir roles directivos estratégicos.</p>
-                        </div>
-                        <div class="flex items-start space-x-3">
-                            <i data-lucide="check-circle-2" class="w-5 h-5 text-lime-400 flex-shrink-0 mt-0.5"></i>
-                            <p class="text-sm text-slate-300"><strong>Equipos Corporativos:</strong> Organizaciones que buscan estandarizar las competencias de liderazgo en sus cuadros de gestión.</p>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div class="bg-slate-900 p-6 rounded-2xl border border-slate-800">
-                        <div class="text-3xl font-extrabold text-lime-400 font-display">20</div>
-                        <div class="text-sm font-bold text-white mt-1">Encuentros Sincrónicos</div>
-                        <p class="text-xs text-slate-400 mt-2">Clases online en vivo para interactuar, debatir y ejercitar en tiempo real.</p>
-                    </div>
-                    <div class="bg-slate-900 p-6 rounded-2xl border border-slate-800">
-                        <div class="text-3xl font-extrabold text-indigo-400 font-display">5</div>
-                        <div class="text-sm font-bold text-white mt-1">Meses de Duración</div>
-                        <p class="text-xs text-slate-400 mt-2">Ritmo guiado ideal para combinar con la rutina laboral activa.</p>
-                    </div>
-                    <div class="bg-slate-900 p-6 rounded-2xl border border-slate-800">
-                        <div class="text-3xl font-extrabold text-purple-400 font-display">40 hrs</div>
-                        <div class="text-sm font-bold text-white mt-1">Dedicación Estimada</div>
-                        <p class="text-xs text-slate-400 mt-2">Complementado con 2 a 3 hrs semanales de práctica y profundización.</p>
-                    </div>
-                    <div class="bg-slate-900 p-6 rounded-2xl border border-slate-800">
-                        <div class="text-3xl font-extrabold text-sky-400 font-display">PIN</div>
-                        <div class="text-sm font-bold text-white mt-1">Proyecto Integrador</div>
-                        <p class="text-xs text-slate-400 mt-2">Aplica un plan de cambio real en tu empresa con mentoría técnica.</p>
-                    </div>
-                </div>
-            </div>
         </div>
     </section>
 
     <!-- DOCENTES Y ENTRENADORES -->
-    <section id="docentes" class="py-20 bg-slate-900/40 border-t border-slate-800">
+    <section id="docentes" class="py-20 bg-slate-950 border-t border-slate-800">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center max-w-3xl mx-auto mb-16">
                 <h2 class="text-xs font-bold text-lime-400 uppercase tracking-widest mb-2">Cuerpo Docente de Excelencia</h2>
@@ -569,8 +741,8 @@
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
 
                 <!-- Trainer 1 -->
-                <div class="bg-slate-950 border border-slate-800 p-6 rounded-2xl space-y-3">
-                    <div class="w-16 h-16 rounded-full bg-indigo-900/50 border-2 border-indigo-500 flex items-center justify-center font-bold text-white text-lg">
+                <div class="bg-slate-900 border border-slate-800 p-6 rounded-2xl space-y-3">
+                    <div class="w-14 h-14 rounded-full bg-indigo-900/50 border-2 border-indigo-500 flex items-center justify-center font-bold text-white text-base">
                         IP
                     </div>
                     <div>
@@ -578,13 +750,13 @@
                         <p class="text-xs text-indigo-400 font-medium">Lic. en Psicología, UNC | Investigadora CONICET</p>
                     </div>
                     <p class="text-xs text-slate-400 leading-relaxed">
-                        Acompañante Terapéutica, Instructora en Yoga Terapéutico, Diplomada en Prevención de Adicciones y DB Terapia Dialéctico Comportamental. Investigadora en formación en CONICET.
+                        Acompañante Terapéutica, Instructora en Yoga Terapéutico, Diplomada en Prevención de Adicciones y DB Terapia Dialéctico Comportamental.
                     </p>
                 </div>
 
                 <!-- Trainer 2 -->
-                <div class="bg-slate-950 border border-slate-800 p-6 rounded-2xl space-y-3">
-                    <div class="w-16 h-16 rounded-full bg-lime-900/50 border-2 border-lime-500 flex items-center justify-center font-bold text-white text-lg">
+                <div class="bg-slate-900 border border-slate-800 p-6 rounded-2xl space-y-3">
+                    <div class="w-14 h-14 rounded-full bg-lime-900/50 border-2 border-lime-500 flex items-center justify-center font-bold text-white text-base">
                         AD
                     </div>
                     <div>
@@ -592,13 +764,13 @@
                         <p class="text-xs text-lime-400 font-medium">Gerente de RRHH | People Analytics Specialist</p>
                     </div>
                     <p class="text-xs text-slate-400 leading-relaxed">
-                        Especialista en gestión del cambio, People Experience, Coaching, PNL y analítica aplicada a la gestión de personas en organizaciones dinámicas.
+                        Especialista en gestión del cambio, People Experience, Coaching, PNL y analítica aplicada a la gestión de personas.
                     </p>
                 </div>
 
                 <!-- Trainer 3 -->
-                <div class="bg-slate-950 border border-slate-800 p-6 rounded-2xl space-y-3">
-                    <div class="w-16 h-16 rounded-full bg-purple-900/50 border-2 border-purple-500 flex items-center justify-center font-bold text-white text-lg">
+                <div class="bg-slate-900 border border-slate-800 p-6 rounded-2xl space-y-3">
+                    <div class="w-14 h-14 rounded-full bg-purple-900/50 border-2 border-purple-500 flex items-center justify-center font-bold text-white text-base">
                         SV
                     </div>
                     <div>
@@ -606,13 +778,13 @@
                         <p class="text-xs text-purple-400 font-medium">Coach Profesional Ejecutivo | Lic. Psicología</p>
                     </div>
                     <p class="text-xs text-slate-400 leading-relaxed">
-                        Especializado en Psicología del Trabajo. Más de 12 años formando coaches profesionales y asesores de ejecutivos en empresas de telecomunicaciones.
+                        Especializado en Psicología del Trabajo. Más de 12 años formando coaches profesionales y asesores ejecutivos.
                     </p>
                 </div>
 
                 <!-- Trainer 4 -->
-                <div class="bg-slate-950 border border-slate-800 p-6 rounded-2xl space-y-3">
-                    <div class="w-16 h-16 rounded-full bg-sky-900/50 border-2 border-sky-500 flex items-center justify-center font-bold text-white text-lg">
+                <div class="bg-slate-900 border border-slate-800 p-6 rounded-2xl space-y-3">
+                    <div class="w-14 h-14 rounded-full bg-sky-900/50 border-2 border-sky-500 flex items-center justify-center font-bold text-white text-base">
                         VU
                     </div>
                     <div>
@@ -620,13 +792,13 @@
                         <p class="text-xs text-sky-400 font-medium">Consultora en Capacitación y Desarrollo Humano</p>
                     </div>
                     <p class="text-xs text-slate-400 leading-relaxed">
-                        Lic. en Psicología, Coach Ontológico Profesional (UNC), Posgraduada en Psicología Laboral, Diplomada en Capacitación Corporativa y Psicoterapia Positiva.
+                        Lic. en Psicología, Coach Ontológico Profesional (UNC), Posgraduada en Psicología Laboral y Capacitación Corporativa.
                     </p>
                 </div>
 
                 <!-- Trainer 5 -->
-                <div class="bg-slate-950 border border-slate-800 p-6 rounded-2xl space-y-3">
-                    <div class="w-16 h-16 rounded-full bg-amber-900/50 border-2 border-amber-500 flex items-center justify-center font-bold text-white text-lg">
+                <div class="bg-slate-900 border border-slate-800 p-6 rounded-2xl space-y-3">
+                    <div class="w-14 h-14 rounded-full bg-amber-900/50 border-2 border-amber-500 flex items-center justify-center font-bold text-white text-base">
                         LA
                     </div>
                     <div>
@@ -634,13 +806,13 @@
                         <p class="text-xs text-amber-400 font-medium">Lic. Comunicación | Asesora Corporativa</p>
                     </div>
                     <p class="text-xs text-slate-400 leading-relaxed">
-                        Posgrado en Gestión del Capital Humano y PNL. Asesora de empresas como Fiat, Holcim, Tamse e Ingenya. Docente universitaria y escritora.
+                        Posgrado en Gestión del Capital Humano y PNL. Asesora de empresas como Fiat, Holcim, Tamse e Ingenya.
                     </p>
                 </div>
 
                 <!-- Trainer 6 -->
-                <div class="bg-slate-950 border border-slate-800 p-6 rounded-2xl space-y-3">
-                    <div class="w-16 h-16 rounded-full bg-emerald-900/50 border-2 border-emerald-500 flex items-center justify-center font-bold text-white text-lg">
+                <div class="bg-slate-900 border border-slate-800 p-6 rounded-2xl space-y-3">
+                    <div class="w-14 h-14 rounded-full bg-emerald-900/50 border-2 border-emerald-500 flex items-center justify-center font-bold text-white text-base">
                         AH
                     </div>
                     <div>
@@ -656,101 +828,39 @@
         </div>
     </section>
 
-    <!-- INSTITUTIONAL STATS (UNC & MUNDOS E) -->
-    <section class="py-16 bg-slate-950 border-t border-slate-800">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-                
-                <!-- Mundos E Stats -->
-                <div class="bg-indigo-950/40 border border-indigo-800/40 p-8 rounded-3xl space-y-6">
-                    <div class="flex items-center space-x-3">
-                        <span class="text-2xl font-black text-lime-400">mundos E</span>
-                        <span class="text-xs text-slate-400 uppercase tracking-widest font-bold">Escuela de Personas y Negocios</span>
-                    </div>
-                    <div class="grid grid-cols-2 gap-6">
-                        <div>
-                            <div class="text-3xl font-extrabold text-white">21 Años</div>
-                            <div class="text-xs text-slate-400">Transformando el aprendizaje</div>
-                        </div>
-                        <div>
-                            <div class="text-3xl font-extrabold text-lime-400">+15.000</div>
-                            <div class="text-xs text-slate-400">Alumnos egresados</div>
-                        </div>
-                        <div>
-                            <div class="text-3xl font-extrabold text-white">9.5 / 10</div>
-                            <div class="text-xs text-slate-400">Nivel de satisfacción</div>
-                        </div>
-                        <div>
-                            <div class="text-3xl font-extrabold text-lime-400">+20.000</div>
-                            <div class="text-xs text-slate-400">Diplomas entregados</div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- UNC Stats -->
-                <div class="bg-slate-900 border border-slate-800 p-8 rounded-3xl space-y-6">
-                    <div class="flex items-center space-x-3">
-                        <span class="text-2xl font-black text-white">UNC</span>
-                        <span class="text-xs text-slate-400 uppercase tracking-widest font-bold">Universidad Nacional de Córdoba</span>
-                    </div>
-                    <p class="text-xs text-slate-300">Una de las universidades más prestigiosas y centenarias de Latinoamérica.</p>
-                    <div class="grid grid-cols-2 gap-6">
-                        <div>
-                            <div class="text-3xl font-extrabold text-indigo-400">137 MIL</div>
-                            <div class="text-xs text-slate-400">Alumnos en 15 facultades</div>
-                        </div>
-                        <div>
-                            <div class="text-3xl font-extrabold text-white">+250</div>
-                            <div class="text-xs text-slate-400">Carreras de grado y posgrado</div>
-                        </div>
-                        <div>
-                            <div class="text-3xl font-extrabold text-indigo-400">100</div>
-                            <div class="text-xs text-slate-400">Centros de Investigación</div>
-                        </div>
-                        <div>
-                            <div class="text-3xl font-extrabold text-white">FCEFYN</div>
-                            <div class="text-xs text-slate-400">Facultad de Cs. Exactas, Físicas y Naturales</div>
-                        </div>
-                    </div>
-                </div>
-
-            </div>
-        </div>
-    </section>
-
     <!-- DEDICATED ADVISOR CARD SECTION -->
-    <section id="asesor" class="py-20 bg-gradient-to-b from-slate-950 to-indigo-950/60 border-t border-slate-800">
+    <section id="asesor" class="py-20 bg-gradient-to-b from-slate-950 via-indigo-950/40 to-slate-950 border-t border-slate-800">
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="bg-slate-900/90 border-2 border-indigo-500/40 p-8 sm:p-10 rounded-3xl shadow-2xl relative">
                 <div class="flex flex-col md:flex-row items-center md:items-start gap-8">
                     
                     <!-- Avatar Badge -->
                     <div class="relative flex-shrink-0">
-                        <div class="w-28 h-28 sm:w-32 sm:h-32 rounded-3xl bg-gradient-to-br from-indigo-600 to-purple-600 flex items-center justify-center text-white text-3xl font-extrabold shadow-xl border-4 border-slate-900">
+                        <div class="w-28 h-28 sm:w-32 sm:h-32 rounded-3xl bg-gradient-to-br from-indigo-600 via-purple-600 to-lime-500 flex items-center justify-center text-white text-3xl font-extrabold shadow-xl border-4 border-slate-900">
                             JD
                         </div>
-                        <span class="absolute bottom-1 right-1 w-5 h-5 bg-emerald-500 border-2 border-slate-900 rounded-full" title="Disponible para consultas"></span>
+                        <span class="absolute bottom-1 right-1 w-5 h-5 bg-lime-400 border-2 border-slate-900 rounded-full" title="Disponible para consultas"></span>
                     </div>
 
                     <!-- Info -->
                     <div class="space-y-4 text-center md:text-left flex-1">
                         <div>
-                            <span class="text-xs font-bold text-lime-400 uppercase tracking-widest">Contacto Directo de Admisiones</span>
+                            <span class="text-xs font-bold text-lime-400 uppercase tracking-widest">Atención y Admisiones Académicas</span>
                             <h3 class="text-2xl sm:text-3xl font-extrabold text-white font-display mt-1">Jorge De Angeli</h3>
                             <p class="text-sm font-semibold text-indigo-300">Asesor Educativo y Admisiones Académicas</p>
                             <p class="text-xs text-slate-400 mt-1">Mundos E | Escuela de Personas y Negocios • Universidad Nacional de Córdoba</p>
                         </div>
 
                         <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                            "Estoy a tu disposición para orientarte sobre los requisitos de admisión, resolver dudas pedagógicas sobre los contenidos y acompañarte en el proceso de inscripción."
+                            "Te acompaño de forma directa para resolver tus consultas sobre modalidades de pago, opciones con tarjeta de crédito, bonificaciones y validación de inscripciones para la cohorte cLGE2603ON."
                         </p>
 
-                        <!-- Contact Badges / Action Links -->
+                        <!-- Contact Action Links -->
                         <div class="pt-2 flex flex-wrap justify-center md:justify-start gap-3 text-xs">
-                            <a href="https://wa.me/5493516573170?text=Hola%20Jorge,%20quiero%20coordinar%20una%20llamada%20o%20consulta%20por%20la%20Diplomatura." 
+                            <a href="https://wa.me/5493516573170?text=Hola%20Jorge,%20quisiera%20recibir%20asesoramiento%20para%20la%20Diplomatura%20en%20Liderazgo." 
                                target="_blank" 
-                               class="inline-flex items-center space-x-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold transition">
-                                <i data-lucide="message-circle" class="w-4 h-4"></i>
+                               class="inline-flex items-center space-x-2 px-4 py-2.5 rounded-xl bg-lime-400 hover:bg-lime-300 text-slate-950 font-extrabold transition">
+                                <i data-lucide="message-circle" class="w-4 h-4 fill-slate-950"></i>
                                 <span>WhatsApp: +54 9 351 657-3170</span>
                             </a>
 
@@ -764,14 +874,7 @@
                                target="_blank" 
                                class="inline-flex items-center space-x-2 px-4 py-2.5 rounded-xl bg-sky-900/60 hover:bg-sky-800/80 text-sky-200 border border-sky-700/50 font-semibold transition">
                                 <i data-lucide="linkedin" class="w-4 h-4"></i>
-                                <span>Perfil de LinkedIn</span>
-                            </a>
-
-                            <a href="https://www.mundose.com" 
-                               target="_blank" 
-                               class="inline-flex items-center space-x-2 px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-semibold transition">
-                                <i data-lucide="globe" class="w-4 h-4"></i>
-                                <span>www.mundose.com</span>
+                                <span>LinkedIn</span>
                             </a>
                         </div>
                     </div>
@@ -781,45 +884,13 @@
         </div>
     </section>
 
-    <!-- FAQ SECTION -->
-    <section class="py-20 bg-slate-950">
-        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-12">
-                <h2 class="text-xs font-bold text-lime-400 uppercase tracking-widest mb-2">Preguntas Frecuentes</h2>
-                <h3 class="text-2xl sm:text-3xl font-extrabold text-white font-display">Resuelve tus Dudas Rápidamente</h3>
-            </div>
-
-            <div class="space-y-4">
-                <div class="bg-slate-900 border border-slate-800 rounded-xl p-5">
-                    <h4 class="font-bold text-white text-sm mb-2">¿Se requieren conocimientos previos específicos?</h4>
-                    <p class="text-xs text-slate-400">No se exigen títulos previos específicos, pero se valora especialmente la experiencia actual o previa en roles de liderazgo, gestión de personas o coordinación de proyectos.</p>
-                </div>
-
-                <div class="bg-slate-900 border border-slate-800 rounded-xl p-5">
-                    <h4 class="font-bold text-white text-sm mb-2">¿Cómo son los encuentros y el dictado de clases?</h4>
-                    <p class="text-xs text-slate-400">El dictado es 100% online sincrónico (en vivo), complementado con material de estudio y ejercicios prácticos en la plataforma virtual de Mundos E.</p>
-                </div>
-
-                <div class="bg-slate-900 border border-slate-800 rounded-xl p-5">
-                    <h4 class="font-bold text-white text-sm mb-2">¿Qué titulación se otorga al finalizar?</h4>
-                    <p class="text-xs text-slate-400">Se emite el Certificado Universitario Oficial expedido conjuntamente por la <strong>Universidad Nacional de Córdoba (UNC)</strong>, la Facultad de Ciencias Exactas, Físicas y Naturales (FCEFYN) y <strong>Mundos E</strong>.</p>
-                </div>
-
-                <div class="bg-slate-900 border border-slate-800 rounded-xl p-5">
-                    <h4 class="font-bold text-white text-sm mb-2">¿Existen bonificaciones o descuentos para grupos corporativos?</h4>
-                    <p class="text-xs text-slate-400">Sí, Mundos E ofrece planes de capacitación in-company e inscripciones grupales para empresas. Consulta directamente con Jorge De Angeli para conocer los convenios institucionales vigentes.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
     <!-- FLOATING WHATSAPP BUTTON -->
     <div class="fixed bottom-6 right-6 z-50">
-        <a href="https://wa.me/5493516573170?text=Hola%20Jorge,%20quisiera%20recibir%20información%20sobre%20la%20Diplomatura%20en%20Liderazgo." 
+        <a href="https://wa.me/5493516573170?text=Hola%20Jorge,%20quisiera%20consultar%20sobre%20la%20Diplomatura%20en%20Liderazgo%20y%20opciones%20de%20pago." 
            target="_blank" 
-           class="flex items-center space-x-3 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold p-3 sm:px-5 sm:py-3.5 rounded-full shadow-2xl transition hover:scale-105 group border-2 border-slate-950">
+           class="flex items-center space-x-3 bg-lime-400 hover:bg-lime-300 text-slate-950 font-black p-3 sm:px-5 sm:py-3.5 rounded-full shadow-2xl transition hover:scale-105 border-2 border-slate-950">
             <i data-lucide="message-circle" class="w-6 h-6 fill-slate-950"></i>
-            <span class="hidden sm:inline text-sm font-extrabold">Consultar a Jorge De Angeli</span>
+            <span class="hidden sm:inline text-xs font-extrabold">Consultar a Jorge De Angeli</span>
         </a>
     </div>
 
@@ -833,27 +904,38 @@
                     <span class="text-slate-300 font-normal text-xs">UNC FCEFYN</span>
                 </div>
                 <p class="mt-2 text-slate-400">Escuela de Personas y Negocios • Universidad Nacional de Córdoba</p>
-                <p class="text-[11px] text-slate-500 mt-1">
-                    Atención Académica: <strong>Jorge De Angeli</strong> (+54 9 351 657-3170)
+                <p class="text-[11px] text-slate-400 mt-1">
+                    Atención Académica Directa: <strong>Jorge De Angeli</strong> (+54 9 351 657-3170)
                 </p>
             </div>
 
             <div class="flex flex-col sm:flex-row items-center space-y-2 sm:space-y-0 sm:space-x-6 text-slate-400">
                 <a href="https://www.mundose.com" target="_blank" class="hover:text-lime-400 transition">www.mundose.com</a>
                 <a href="https://www.linkedin.com/in/jorgedeangeli/" target="_blank" class="hover:text-lime-400 transition">LinkedIn Jorge De Angeli</a>
-                <a href="https://wa.me/5493516573170" target="_blank" class="hover:text-lime-400 transition">Contacto WhatsApp</a>
+                <a href="https://wa.me/5493516573170" target="_blank" class="hover:text-lime-400 transition">WhatsApp Directo</a>
             </div>
         </div>
         <div class="text-center text-[10px] text-slate-600 mt-8 border-t border-slate-900 pt-4">
-            © 2026 Mundos E & Universidad Nacional de Córdoba. Todos los derechos reservados.
+            © 2026 Mundos E & Universidad Nacional de Córdoba. Todos los derechos reservados. Edición cLGE2603ON.
         </div>
     </footer>
 
     <script>
-        // Initialize Lucide Icons
-        lucide.createIcons();
+        document.addEventListener('DOMContentLoaded', function() {
+            lucide.createIcons();
+            updatePaymentSummary();
+            updateMessagePreview();
 
-        // Module Accordion Toggle
+            // Add live update on input change
+            const formInputs = ['fullName', 'docNumber', 'phone', 'email', 'cuitNumber', 'razonSocial'];
+            formInputs.forEach(id => {
+                const el = document.getElementById(id);
+                if (el) {
+                    el.addEventListener('input', updateMessagePreview);
+                }
+            });
+        });
+
         function toggleModule(id) {
             const content = document.getElementById(id);
             const icon = document.getElementById('icon-' + id);
@@ -867,34 +949,150 @@
             }
         }
 
-        // Handle Form Submission -> Redirect directly to WhatsApp with user details
-        function handleFormSubmit(e) {
-            e.preventDefault();
-            
-            const name = document.getElementById('formName').value.trim();
-            const phone = document.getElementById('formPhone').value.trim();
-            const email = document.getElementById('formEmail').value.trim();
-            const role = document.getElementById('formRole').value;
-            const message = document.getElementById('formMessage').value.trim();
+        function toggleFacturaDetail() {
+            const facturaSelected = document.querySelector('input[name="facturaType"]:checked').value;
+            const noticeBox = document.getElementById('facturaANotice');
 
-            const text = `Hola Jorge De Angeli, solicito información sobre la Diplomatura en Liderazgo y Gestión de Equipos (Mundos E / UNC).\n\n` +
-                         `📌 *Mis Datos:*\n` +
-                         `• Nombre: ${name}\n` +
-                         `• Teléfono: ${phone}\n` +
-                         `• Email: ${email}\n` +
-                         `• Rol Actual: ${role}\n` +
-                         (message ? `• Consulta: ${message}\n` : '');
-
-            const encodedText = encodeURIComponent(text);
-            const waUrl = `https://wa.me/5493516573170?text=${encodedText}`;
-
-            // Open WhatsApp in a new tab
-            window.open(waUrl, '_blank');
+            if (facturaSelected.includes('Factura A')) {
+                noticeBox.classList.remove('hidden');
+            } else {
+                noticeBox.classList.add('hidden');
+            }
+            updateMessagePreview();
         }
 
-        // Simple Mobile Menu Modal simulation if needed
-        function openModal() {
-            window.location.href = '#asesor';
+        function updatePaymentSummary() {
+            const select = document.getElementById('paymentOption');
+            const summaryText = document.getElementById('paymentSummaryText');
+            const val = select.value;
+
+            if (val.includes('Pago único')) {
+                summaryText.innerText = "Pago único por transferencia con 30% OFF aplicado ($ 636.752.-). Incluye matrícula de inscripción 100% bonificada.";
+            } else if (val.includes('3 cuotas')) {
+                summaryText.innerText = "Plan de 3 cuotas fijas mensuales de $ 239.504.- por transferencia o medio habilitado.";
+            } else if (val.includes('6 cuotas')) {
+                summaryText.innerText = "Plan de 6 cuotas fijas mensuales de $ 131.341.- para financiar en 6 meses.";
+            } else if (val.includes('12 cuotas')) {
+                summaryText.innerText = "Plan de 12 cuotas fijas de $ 78.708.- abonando con tarjeta de crédito.";
+            }
+
+            updateMessagePreview();
+        }
+
+        function selectOptionInForm(optionNumber) {
+            const select = document.getElementById('paymentOption');
+            select.selectedIndex = optionNumber - 1;
+            updatePaymentSummary();
+            
+            // Scroll smoothly to registration form
+            document.getElementById('inscripcion').scrollIntoView({ behavior: 'smooth' });
+            showToast("Opción " + optionNumber + " seleccionada", "Se ha cargado la opción de pago en el formulario de inscripción.");
+        }
+
+        function buildWhatsAppText() {
+            const fullName = document.getElementById('fullName').value.trim() || '[Nombre y Apellido]';
+            const docNumber = document.getElementById('docNumber').value.trim() || '[Nro. Documento]';
+            const phone = document.getElementById('phone').value.trim() || '[Teléfono]';
+            const email = document.getElementById('email').value.trim() || '[Correo Electrónico]';
+            const paymentOption = document.getElementById('paymentOption').value;
+            
+            const facturaRadio = document.querySelector('input[name="facturaType"]:checked');
+            const facturaType = facturaRadio ? facturaRadio.value : 'Factura B (Consumidor Final)';
+
+            const cuit = document.getElementById('cuitNumber').value.trim();
+            const razonSocial = document.getElementById('razonSocial').value.trim();
+
+            // MANDATORY HEADER PHRASE
+            let message = `Quiero inscribirme en la Diplomatura Universitaria en Liderazgo y Gestión de Equipos - Edición cLGE2603ON - que inicia el 24 de setiembre de 2026 y se cursa los jueves de 19:30 a 21:30 hs. (ARG)\n\n`;
+            
+            message += `📌 *DATOS DEL INSCRIPTO:*\n`;
+            message += `• *Nombre y Apellido:* ${fullName}\n`;
+            message += `• *Nro. de Documento:* ${docNumber}\n`;
+            message += `• *Teléfono:* ${phone}\n`;
+            message += `• *Correo Electrónico:* ${email}\n\n`;
+
+            message += `💳 *OPCIÓN DE PAGO ELEGIDA:*\n`;
+            message += `${paymentOption}\n\n`;
+
+            message += `📄 *TIPO DE FACTURA:* ${facturaType}\n`;
+
+            if (facturaType.includes('Factura A')) {
+                if (cuit) message += `• *CUIT:* ${cuit}\n`;
+                if (razonSocial) message += `• *Razón Social:* ${razonSocial}\n`;
+                message += `ℹ️ *(Adjunto constancia de CUIT/impositiva a este mensaje)*\n`;
+            }
+
+            return message;
+        }
+
+        function updateMessagePreview() {
+            const previewEl = document.getElementById('messagePreview');
+            if (previewEl) {
+                const text = buildWhatsAppText();
+                previewEl.innerText = text;
+            }
+        }
+
+        function submitEnrollment(e) {
+            e.preventDefault();
+
+            const fullName = document.getElementById('fullName').value.trim();
+            const docNumber = document.getElementById('docNumber').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const email = document.getElementById('email').value.trim();
+
+            if (!fullName || !docNumber || !phone || !email) {
+                showToast("Campos Incompletos", "Por favor completa todos los campos requeridos.", "error");
+                return;
+            }
+
+            const rawText = buildWhatsAppText();
+            const encodedText = encodeURIComponent(rawText);
+            const waUrl = `https://wa.me/5493516573170?text=${encodedText}`;
+
+            showToast("Redirigiendo a WhatsApp", "Iniciando conversación con Jorge De Angeli con tus datos registrados...");
+
+            setTimeout(() => {
+                window.open(waUrl, '_blank');
+            }, 600);
+        }
+
+        function copyMessageToClipboard() {
+            const text = buildWhatsAppText();
+            
+            // Standard fallback using temporary textarea for iframe safety
+            const tempTextArea = document.createElement("textarea");
+            tempTextArea.value = text;
+            document.body.appendChild(tempTextArea);
+            tempTextArea.select();
+            document.execCommand("copy");
+            document.body.removeChild(tempTextArea);
+
+            showToast("¡Mensaje Copiado!", "El mensaje de inscripción se ha copiado al portapapeles.");
+        }
+
+        function showToast(title, message, type = "success") {
+            const toast = document.getElementById('toastNotification');
+            const toastTitle = document.getElementById('toastTitle');
+            const toastMessage = document.getElementById('toastMessage');
+            const toastIcon = document.getElementById('toastIcon');
+
+            toastTitle.innerText = title;
+            toastMessage.innerText = message;
+
+            if (type === "error") {
+                toastIcon.className = "p-1 bg-red-500/20 text-red-400 rounded-lg";
+                toastTitle.className = "font-bold text-sm text-red-400";
+            } else {
+                toastIcon.className = "p-1 bg-lime-500/20 text-lime-400 rounded-lg";
+                toastTitle.className = "font-bold text-sm text-lime-400";
+            }
+
+            toast.classList.remove('translate-x-full');
+
+            setTimeout(() => {
+                toast.classList.add('translate-x-full');
+            }, 4000);
         }
     </script>
 </body>
